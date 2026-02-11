@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff1744;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .heart {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: beat 1s infinite;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.3em;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .question {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff1744;
+            margin: 30px 0 40px 0;
+        }
+
+        .button-container {
+            position: relative;
+            height: 150px;
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 1.2em;
+            padding: 15px 40px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: absolute;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #btnYa {
+            background: #ff1744;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 23, 68, 0.4);
+            left: 50%;
+            transform: translateX(-150%);
+        }
+
+        #btnYa:hover {
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.6);
+            transform: translateX(-150%) scale(1.1);
+        }
+
+        #btnTidak {
+            background: #e0e0e0;
+            color: #666;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            left: 50%;
+            transform: translateX(50%);
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .invitation {
+            animation: fadeIn 1s;
+        }
+
+        .invitation h2 {
+            color: #ff1744;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .invitation p {
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+
+        .celebration {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff1744;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="question-section">
+            <h1>Happy Valentine's Day! 💝</h1>
+            <div class="heart">❤️</div>
+            <p>Hai! Hari Valentine sebentar lagi nih...</p>
+            <p class="question">Mau jadi Valentine aku? 🌹</p>
+            
+            <div class="button-container">
+                <button id="btnYa" onclick="handleYes()">Ya! 💕</button>
+                <button id="btnTidak" onmouseover="moveButton()" onclick="moveButton()">Tidak</button>
+            </div>
+        </div>
+
+        <div id="invitation-section" class="hidden invitation">
+            <div class="celebration">🎉💖🎊</div>
+            <h2>Yeay! Aku senang banget! 😍</h2>
+            <p>luv u soo much!</p>
+            <p>📅 <strong>Tanggal:</strong> 14 Februari 2026</p>
+            <p>🕐 <strong>Waktu:</strong> 16:00 WIB</p>
+            <p>📍 <strong>Tempat:</strong> MATOS or MOG??</p>
+            <p style="margin-top: 30px; color: #ff1744; font-weight: bold;">
+                Aku tunggu ya! 💕✨
+            </p>
+            <div class="celebration">🌹💝🌹</div>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('btnTidak');
+            const container = document.querySelector('.button-container');
+            
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transform = 'none';
+        }
+
+        function handleYes() {
+            document.getElementById('question-section').classList.add('hidden');
+            document.getElementById('invitation-section').classList.remove('hidden');
+            
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff1744', '#ff4081', '#f50057', '#ff6b9d', '#ffc0cb'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
